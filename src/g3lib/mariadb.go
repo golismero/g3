@@ -350,7 +350,7 @@ func (c *SQLDBClient) GetScanIdFromTaskId(taskid string) (string, error) {
 func (c *SQLDBClient) GetScanStatus(scanid string) (string, error) {
 	var status string
 	err := c.db.QueryRowContext(c.ctx, "SELECT status FROM scans WHERE scanid=?", scanid).Scan(&status)
-	return scanid, err
+	return status, err
 }
 
 // Helper to get just the task state.
